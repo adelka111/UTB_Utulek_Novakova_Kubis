@@ -1,0 +1,22 @@
+@model UTB.Utulek.Application.ViewModels.AnimalUpdateViewModel
+@* Společná pole formuláře pro Create a Edit. CreatedAt ve formuláři záměrně není, nastavuje ho server. *@
+
+<div class="mb-3">
+    <label asp-for="AnimalId" class="form-label">Zvíře</label>
+    <select asp-for="AnimalId" asp-items="ViewBag.Animals" class="form-select">
+        <option value="0">-- Vyberte zvíře --</option>
+    </select>
+    <span asp-validation-for="AnimalId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label">Nadpis</label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Text" class="form-label">Text</label>
+    <textarea asp-for="Text" class="form-control" rows="6"></textarea>
+    <span asp-validation-for="Text" class="text-danger"></span>
+</div>

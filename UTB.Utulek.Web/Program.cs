@@ -46,6 +46,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<IAnimalRepository, AnimalRepository>();
 builder.Services.AddScoped<ISpeciesRepository, SpeciesRepository>();
 builder.Services.AddScoped<IVirtualAdoptionRepository, VirtualAdoptionRepository>();
+builder.Services.AddScoped<IAnimalUpdateRepository, AnimalUpdateRepository>();
 builder.Services.AddScoped<IApplicationUserRepository, ApplicationUserRepository>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 
@@ -53,6 +54,7 @@ builder.Services.AddSingleton<IImageStorage>(new ImageStorage(builder.Environmen
 builder.Services.AddScoped<IAnimalAppService, AnimalAppService>();
 builder.Services.AddScoped<ISpeciesAppService, SpeciesAppService>();
 builder.Services.AddScoped<IVirtualAdoptionAppService, VirtualAdoptionAppService>();
+builder.Services.AddScoped<IAnimalUpdateAppService, AnimalUpdateAppService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 

@@ -39,20 +39,23 @@
                         </div>
                     }
                     <div class="card-body">
-                        <h2 class="card-title h5 mb-1">@animal.Name</h2>
+                        <h2 class="card-title h5 mb-1">
+                            <a asp-area="" asp-controller="Home" asp-action="Detail" asp-route-id="@animal.Id" class="link-body-emphasis text-decoration-none">@animal.Name</a>
+                        </h2>
                         <p class="card-subtitle text-body-secondary mb-2">@(animal.Species?.Name ?? animal.OtherSpeciesName)</p>
                         @if (!string.IsNullOrWhiteSpace(description))
                         {
                             <p class="card-text">@description</p>
                         }
                     </div>
-                    @* Adoptovat mohou jen přihlášení zákazníci, ostatním by odkaz skončil na 404. *@
-                    @if (User.Identity?.IsAuthenticated == true && User.IsInRole(nameof(UserRole.Customer)))
-                    {
-                        <div class="card-footer bg-transparent border-0 pb-3">
-                            <a asp-area="Customer" asp-controller="VirtualAdoption" asp-action="Create" asp-route-animalId="@animal.Id" class="btn btn-success w-100">Adoptovat</a>
-                        </div>
-                    }
+                    <div class="card-footer bg-transparent border-0 pb-3 d-flex gap-2">
+                        <a asp-area="" asp-controller="Home" asp-action="Detail" asp-route-id="@animal.Id" class="btn btn-outline-primary flex-fill">Detail</a>
+                        @* Adoptovat mohou jen přihlášení zákazníci, ostatním by odkaz skončil na 404. *@
+                        @if (User.Identity?.IsAuthenticated == true && User.IsInRole(nameof(UserRole.Customer)))
+                        {
+                            <a asp-area="Customer" asp-controller="VirtualAdoption" asp-action="Create" asp-route-animalId="@animal.Id" class="btn btn-success flex-fill">Adoptovat</a>
+                        }
+                    </div>
                 </div>
             </div>
         }

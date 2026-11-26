@@ -64,3 +64,8 @@ body {
 .animal-form-img {
   max-height: 160px;
 }
+
+/* Text novinky na detailu zvířete (Views/Home/Detail.cshtml): zachová odřádkování z formuláře */
+.animal-update-text {
+  white-space: pre-line;
+}

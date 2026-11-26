@@ -1,0 +1,78 @@
+@model AnimalDetailViewModel
+@using UTB.Utulek.Domain.Entities
+@using UTB.Utulek.Domain.Enums
+@{
+    Animal animal = Model.Animal;
+    ViewData["Title"] = animal.Name;
+
+    string genderText = animal.Gender switch
+    {
+        Gender.Male => "Samec",
+        Gender.Female => "Samice",
+        _ => "Neznámé"
+    };
+}
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            @if (!string.IsNullOrEmpty(animal.ImageFileName))
+            {
+                <img src="@animal.ImageFileName" class="card-img-top animal-detail-img" alt="@animal.Name" />
+            }
+            <div class="card-body">
+                <h1 class="card-title h3">@animal.Name</h1>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Druh</dt>
+                    <dd class="col-sm-8">@(animal.Species?.Name ?? animal.OtherSpeciesName)</dd>
+
+                    <dt class="col-sm-4">Plemeno</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(animal.Breed) ? "–" : animal.Breed)</dd>
+
+                    <dt class="col-sm-4">Datum narození</dt>
+                    <dd class="col-sm-8">@animal.BirthDate.ToShortDateString()</dd>
+
+                    <dt class="col-sm-4">Pohlaví</dt>
+                    <dd class="col-sm-8">@genderText</dd>
+                </dl>
+
+                @if (!string.IsNullOrWhiteSpace(animal.Description))
+                {
+                    <p class="card-text mt-3">@animal.Description</p>
+                }
+            </div>
+            @* Adoptovat mohou jen přihlášení zákazníci, ostatním by odkaz skončil na 404. *@
+            @if (User.Identity?.IsAuthenticated == true && User.IsInRole(nameof(UserRole.Customer)))
+            {
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a asp-area="Customer" asp-controller="VirtualAdoption" asp-action="Create" asp-route-animalId="@animal.Id" class="btn btn-success w-100">Adoptovat</a>
+                </div>
+            }
+        </div>
+
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Zpět na zvířata</a>
+    </div>
+
+    <div class="col-md-6 col-lg-7">
+        <h2 class="h4">Novinky</h2>
+
+        @if (Model.Updates.Count > 0)
+        {
+            @foreach (AnimalUpdate update in Model.Updates)
+            {
+                <article class="card mb-3">
+                    <div class="card-body">
+                        <h3 class="card-title h5 mb-1">@update.Title</h3>
+                        <p class="small text-body-secondary mb-2">@update.CreatedAt.ToLocalTime().ToString("d. M. yyyy")</p>
+                        <p class="card-text animal-update-text">@update.Text</p>
+                    </div>
+                </article>
+            }
+        }
+        else
+        {
+            <p class="text-body-secondary">O tomto zvířeti zatím nemáme žádné novinky.</p>
+        }
+    </div>
+</div>

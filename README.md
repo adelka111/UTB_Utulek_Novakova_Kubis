@@ -6,12 +6,12 @@ Webová aplikace ASP.NET Core MVC (.NET 10) pro útulek. Návštěvníci si proh
 
 | Projekt | Vrstva | Obsah |
 |---|---|---|
-| `UTB.Utulek.Domain` | Domain | entity, výčty, vlastní validační atribut, rozhraní repozitářů |
-| `UTB.Utulek.Application` | Application | služby (`IAnimalAppService`, `ISpeciesAppService`, `IImageStorage`) |
-| `UTB.Utulek.Infrastructure` | Infrastructure | EF Core (`UtulekDbContext`), migrace, seed, generický `Repository<T, TKey>`, Identity |
-| `UTB.Utulek.Web` | Presentation | MVC kontrolery, pohledy, Area Admin |
+| `UTB.Utulek.Domain` | Domain | entity, výčty (`Gender`, `UserRole`), validační atribut, rozhraní repozitářů, `IApplicationUser`, `IAuthManager`, `IImageStorage` |
+| `UTB.Utulek.Application` | Application | služby (`IAnimalAppService`, `ISpeciesAppService`, `IVirtualAdoptionAppService`, `IAuthService`, `ICurrentUserService`), ViewModely |
+| `UTB.Utulek.Infrastructure` | Infrastructure | EF Core (`UtulekDbContext`), migrace, seed přes `HasData`, repozitáře, `ImageStorage`, Identity (`ApplicationUser`, `AuthManager`) |
+| `UTB.Utulek.Web` | Presentation | MVC kontrolery a pohledy, Areas Admin, Security a Customer |
 
-Kontrolery používají jen služby z Application, nikdy přímo DbContext nebo repozitáře.
+`UserManager`, `SignInManager` a `RoleManager` se používají jen v Infrastructure. Web a Application pracují s rozhraními z Domain. Kontrolery používají jen služby z Application. Přístup bez oprávnění vrací 404.
 
 ## Požadavky
 
@@ -32,26 +32,26 @@ Kontrolery používají jen služby z Application, nikdy přímo DbContext nebo 
    }
    ```
 
-3. Vytvoř databázi: v Package Manager Console nastav jako výchozí projekt `UTB.Utulek.Infrastructure` a spusť `Update-Database`. Migrace vytvoří i role a výchozího administrátora.
-4. Spusť projekt `UTB.Utulek.Web`. Aplikace běží na `https://localhost:7218`.
+3. Vytvoř databázi: v Package Manager Console nastav jako výchozí projekt `UTB.Utulek.Infrastructure` a spusť `Update-Database`. Migrace se nespouštějí automaticky při startu aplikace. Vytvoří i role a výchozího administrátora (v seedu je jen hash hesla).
+4. Spusť projekt `UTB.Utulek.Web`.
 
 ## Role a přihlášení
 
 | Role | Oprávnění |
 |---|---|
-| Admin | správa všeho v Area Admin |
-| Manager | správa zvířat a druhů |
-| Customer | prohlížení zvířat (každý nově registrovaný uživatel) |
+| Admin | správa zvířat, druhů a adopcí v Area Admin |
+| Manager | správa zvířat, druhů a přehled adopcí |
+| Customer | prohlížení zvířat, vlastní virtuální adopce (každý nově registrovaný uživatel) |
 
 Přihlašovací údaje výchozího administrátora předá autor vyučujícímu zvlášť.
 
 ## Co je hotové
 
 - vícevrstvá architektura, entity, EF Core Code-First, migrace, generický Repository pattern
-- Identity: registrace, přihlášení, role Admin / Manager / Customer
-- Area Admin: správa zvířat (včetně editace a nahrání fotky) a druhů zvířat
-- veřejná úvodní stránka se zvířaty, vlastní validační atribut `NotInFuture`
+- Identity jen v Infrastructure: registrace, přihlášení, role Admin / Manager / Customer, navigační property `VirtualAdoption.User`
+- Area Security (registrace, přihlášení), Area Customer (virtuální adopce zákazníka), Area Admin (zvířata, druhy, přehled a rušení adopcí)
+- veřejná úvodní stránka se zvířaty, upload fotografií, vlastní validační atribut `NotInFuture`
 
 ## Plánováno
 
-- novinky o zvířatech (`AnimalUpdate`), virtuální adopce, správa uživatelů v Adminu
+- novinky o zvířatech (`AnimalUpdate`), správa uživatelů v Adminu

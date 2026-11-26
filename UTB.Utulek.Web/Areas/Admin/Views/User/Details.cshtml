@@ -1,0 +1,44 @@
+@model UTB.Utulek.Application.ViewModels.UserEditViewModel
+@using UTB.Utulek.Domain.Enums
+@{
+    ViewData["Title"] = "Detail uživatele";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h2 class="card-title h3">@Model.FullName</h2>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">E-mail</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4">Role</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Roles.Count == 0)
+                        {
+                            <span>–</span>
+                        }
+                        @foreach (UserRole role in Model.Roles)
+                        {
+                            <span class="badge text-bg-secondary">@role</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Id</dt>
+                    <dd class="col-sm-8"><code>@Model.Id</code></dd>
+                </dl>
+            </div>
+        </div>
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Upravit</a>
+        <a asp-action="Index" class="btn btn-secondary">Zpět</a>
+    </div>
+</div>

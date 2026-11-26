@@ -55,6 +55,7 @@ builder.Services.AddScoped<IAnimalAppService, AnimalAppService>();
 builder.Services.AddScoped<ISpeciesAppService, SpeciesAppService>();
 builder.Services.AddScoped<IVirtualAdoptionAppService, VirtualAdoptionAppService>();
 builder.Services.AddScoped<IAnimalUpdateAppService, AnimalUpdateAppService>();
+builder.Services.AddScoped<IUserAppService, UserAppService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 

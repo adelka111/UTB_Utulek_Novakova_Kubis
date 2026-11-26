@@ -1,0 +1,51 @@
+@model IList<UTB.Utulek.Application.ViewModels.UserEditViewModel>
+@using UTB.Utulek.Application.ViewModels
+@using UTB.Utulek.Domain.Enums
+@{
+    ViewData["Title"] = "Správa uživatelů";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Jméno</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Role</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                UserEditViewModel user = Model[i];
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.Roles.Count == 0)
+                        {
+                            <span class="text-body-secondary">–</span>
+                        }
+                        @foreach (UserRole role in user.Roles)
+                        {
+                            <span class="badge text-bg-secondary">@role</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@user.Id" class="btn btn-sm btn-info">Detail</a>
+                        <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-primary">Upravit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Žádní uživatelé nejsou v databázi.</p>
+}

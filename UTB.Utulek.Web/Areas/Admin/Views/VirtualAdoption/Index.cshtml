@@ -1,7 +1,7 @@
-﻿@model IList<UTB.Utulek.Domain.Entities.VirtualAdoption>
+@model IList<VirtualAdoption>
 @using UTB.Utulek.Domain.Entities
 @{
-    ViewData["Title"] = "Moje adopce";
+    ViewData["Title"] = "Správa adopcí";
 }
 <h1>@ViewData["Title"]</h1>
 
@@ -15,26 +15,33 @@
     <table class="table align-middle">
         <thead>
             <tr>
+                <th scope="col">#</th>
                 <th scope="col">Zvíře</th>
+                <th scope="col">Uživatel</th>
                 <th scope="col">Měsíčně</th>
                 <th scope="col">Od</th>
-                <th scope="col">Vzkaz</th>
                 <th scope="col">Stav</th>
-                <th scope="col"></th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody>
-            @foreach (VirtualAdoption adoption in Model)
+            @for (int i = 0; i < Model.Count; i++)
             {
+                VirtualAdoption adoption = Model[i];
                 string animalName = adoption.Animal?.Name ?? "—";
+                string userName = adoption.User?.FullName ?? adoption.User?.Email ?? "—";
                 <tr>
+                    <td>@(i + 1)</td>
                     <td>
                         @animalName
                         <div class="small text-body-secondary">@(adoption.Animal?.Species?.Name ?? adoption.Animal?.OtherSpeciesName)</div>
                     </td>
+                    <td>
+                        @userName
+                        <div class="small text-body-secondary">@adoption.User?.Email</div>
+                    </td>
                     <td>@adoption.MonthlyAmount.ToString("N0") Kč</td>
                     <td>@adoption.StartDate.ToLocalTime().ToString("d. M. yyyy")</td>
-                    <td>@adoption.Message</td>
                     <td>
                         @if (adoption.IsActive)
                         {
@@ -45,12 +52,12 @@
                             <span class="badge text-bg-secondary">Zrušená</span>
                         }
                     </td>
-                    <td class="text-end">
+                    <td>
                         @if (adoption.IsActive)
                         {
-                            <form asp-action="Cancel" asp-route-id="@adoption.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm(this.dataset.question)" data-question="Opravdu zrušit adopci zvířete @animalName?">
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Zrušit adopci</button>
+                            <form asp-area="Admin" asp-controller="VirtualAdoption" asp-action="Cancel" asp-route-id="@adoption.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm(this.dataset.question)" data-question="Opravdu zrušit adopci zvířete @animalName (@userName)?">
+                                <button type="submit" class="btn btn-sm btn-danger">Zrušit adopci</button>
                             </form>
                         }
                     </td>
@@ -61,5 +68,5 @@
 }
 else
 {
-    <p>Zatím nemáte žádnou virtuální adopci. Vyberte si zvíře na <a asp-controller="Home" asp-action="Index">úvodní stránce</a>.</p>
+    <p>Žádné virtuální adopce nejsou v databázi.</p>
 }

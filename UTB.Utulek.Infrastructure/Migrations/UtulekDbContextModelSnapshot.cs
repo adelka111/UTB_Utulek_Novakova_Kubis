@@ -457,7 +457,7 @@ namespace UTB.Utulek.Infrastructure.Migrations
                             LockoutEnabled = true,
                             NormalizedEmail = "ADMIN@UTULEK.CZ",
                             NormalizedUserName = "ADMIN@UTULEK.CZ",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPjzRiWsnOQ9PXKLHwVKLCOz37SXhsmU1BIAX+gzYDF+4NEQSei8xVi5Iipv0gChyg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEHVQAX4005oBG9XSjDx40MGo+Z1xWptGmSdNff3TKaBoNm+sO9ZRYfKF2jz7bkSIg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "46324865-59f9-4aec-a4f7-383ded4e7391",
                             TwoFactorEnabled = false,

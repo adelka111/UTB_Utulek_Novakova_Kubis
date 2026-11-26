@@ -12,4 +12,10 @@ public interface IVirtualAdoptionAppService
 
     // false, když adopce neexistuje, nepatří uživateli nebo už je zrušená.
     bool Cancel(int id, string userId);
+
+    // Všechny adopce všech uživatelů (pro administraci).
+    IList<VirtualAdoption> SelectAll();
+
+    // Zrušení adopce administrátorem bez ohledu na vlastníka; false, když neexistuje nebo už je zrušená.
+    bool Cancel(int id);
 }

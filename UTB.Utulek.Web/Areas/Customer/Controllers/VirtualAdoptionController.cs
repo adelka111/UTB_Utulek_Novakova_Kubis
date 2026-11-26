@@ -6,8 +6,9 @@ using UTB.Utulek.Domain.Entities;
 using UTB.Utulek.Domain.Enums;
 using UTB.Utulek.Domain.Interfaces;
 
-namespace UTB.Utulek.Web.Controllers;
+namespace UTB.Utulek.Web.Areas.Customer.Controllers;
 
+[Area("Customer")]
 [Authorize(Roles = nameof(UserRole.Customer))]
 public class VirtualAdoptionController : Controller
 {

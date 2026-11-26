@@ -1,5 +1,6 @@
 ﻿using UTB.Utulek.Domain.Entities;
 using UTB.Utulek.Application.Abstraction;
+using UTB.Utulek.Domain.Interfaces;
 using UTB.Utulek.Domain.Repositories;
 
 namespace UTB.Utulek.Application.Implementation;

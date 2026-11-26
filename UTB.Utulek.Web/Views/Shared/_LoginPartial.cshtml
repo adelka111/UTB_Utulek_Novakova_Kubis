@@ -5,7 +5,7 @@
             <span class="nav-link text-dark">@User.Identity.Name</span>
         </li>
         <li class="nav-item">
-            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+            <form asp-area="Security" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                 <button type="submit" class="nav-link btn btn-link text-dark">Odhlásit se</button>
             </form>
         </li>
@@ -13,10 +13,10 @@
     else
     {
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Registrace</a>
+            <a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Register">Registrace</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Přihlášení</a>
+            <a class="nav-link text-dark" asp-area="Security" asp-controller="Account" asp-action="Login">Přihlášení</a>
         </li>
     }
 </ul>

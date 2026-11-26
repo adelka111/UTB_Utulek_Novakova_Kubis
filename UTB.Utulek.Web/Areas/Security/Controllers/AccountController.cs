@@ -3,8 +3,9 @@ using UTB.Utulek.Application.Abstraction;
 using UTB.Utulek.Application.ViewModels;
 using UTB.Utulek.Domain.Enums;
 
-namespace UTB.Utulek.Web.Controllers;
+namespace UTB.Utulek.Web.Areas.Security.Controllers;
 
+[Area("Security")]
 public class AccountController : Controller
 {
     private readonly IAuthService _authService;
@@ -34,7 +35,7 @@ public class AccountController : Controller
         if (errors == null || errors.Length == 0)
         {
             await _authService.Login(new LoginViewModel { Email = model.Email, Password = model.Password });
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Home", new { area = "" });
         }
 
         foreach (string error in errors)
@@ -68,7 +69,7 @@ public class AccountController : Controller
             {
                 return Redirect(returnUrl);
             }
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Home", new { area = "" });
         }
 
         ModelState.AddModelError(string.Empty, "Neplatný e-mail nebo heslo.");
@@ -80,6 +81,6 @@ public class AccountController : Controller
     public async Task<IActionResult> Logout()
     {
         await _authService.Logout();
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Home", new { area = "" });
     }
 }

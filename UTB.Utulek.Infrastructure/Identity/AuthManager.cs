@@ -48,7 +48,8 @@ public class AuthManager : IAuthManager
 
     public async Task<bool> Login(string userName, string password, bool rememberMe)
     {
-        SignInResult result = await _signInManager.PasswordSignInAsync(userName, password, rememberMe, lockoutOnFailure: false);
+        // Neúspěšné pokusy se počítají; po překročení limitu z IdentityOptions.Lockout se účet dočasně zamkne.
+        SignInResult result = await _signInManager.PasswordSignInAsync(userName, password, rememberMe, lockoutOnFailure: true);
         return result.Succeeded;
     }
 

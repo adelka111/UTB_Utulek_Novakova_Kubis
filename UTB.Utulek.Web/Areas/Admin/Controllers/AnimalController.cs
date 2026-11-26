@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using UTB.Utulek.Domain.Entities;
 using UTB.Utulek.Domain.Enums;
+using UTB.Utulek.Domain.Interfaces;
 using UTB.Utulek.Application.Abstraction;
 
 namespace UTB.Utulek.Web.Areas.Admin.Controllers;

@@ -57,4 +57,22 @@ public class VirtualAdoptionAppService : IVirtualAdoptionAppService
         _adoptionRepository.Edit(adoption);
         return true;
     }
+
+    public IList<VirtualAdoption> SelectAll()
+    {
+        return _adoptionRepository.GetAllWithAnimalAndUser();
+    }
+
+    public bool Cancel(int id)
+    {
+        VirtualAdoption? adoption = _adoptionRepository.GetById(id);
+        if (adoption == null || !adoption.IsActive)
+        {
+            return false;
+        }
+
+        adoption.IsActive = false;
+        _adoptionRepository.Edit(adoption);
+        return true;
+    }
 }

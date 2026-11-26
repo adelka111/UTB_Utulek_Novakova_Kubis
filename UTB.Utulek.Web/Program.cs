@@ -7,6 +7,7 @@ using UTB.Utulek.Domain.Repositories;
 using UTB.Utulek.Infrastructure.Database;
 using UTB.Utulek.Infrastructure.Identity;
 using UTB.Utulek.Infrastructure.Repositories;
+using UTB.Utulek.Infrastructure.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,25 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<UtulekDbContext>()
     .AddDefaultTokenProviders();
 
+// Pravidla hesla zůstávají výchozí.
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.Lockout.AllowedForNewUsers = true;
+    options.Lockout.MaxFailedAccessAttempts = 10;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
+
+    options.User.RequireUniqueEmail = true;
+});
+
+// AccessDeniedPath se záměrně nenastavuje: přístup bez oprávnění má dál končit 404.
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    options.SlidingExpiration = true;
+    options.LoginPath = "/Security/Account/Login";
+    options.LogoutPath = "/Security/Account/Logout";
+});
 
 builder.Services.AddScoped<IAnimalRepository, AnimalRepository>();
 builder.Services.AddScoped<ISpeciesRepository, SpeciesRepository>();

@@ -7,7 +7,7 @@
 
 <div class="row">
     <div class="col-md-6 col-lg-4">
-        <form asp-action="Create" method="post">
+        <form asp-area="Customer" asp-controller="VirtualAdoption" asp-action="Create" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="AnimalId" />
 
@@ -24,7 +24,7 @@
             </div>
 
             <button type="submit" class="btn btn-success">Adoptovat</button>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Zpět</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Zpět</a>
         </form>
     </div>
 </div>

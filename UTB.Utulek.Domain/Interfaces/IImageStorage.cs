@@ -1,4 +1,4 @@
-﻿namespace UTB.Utulek.Application.Abstraction;
+﻿namespace UTB.Utulek.Domain.Interfaces;
 
 public interface IImageStorage
 {

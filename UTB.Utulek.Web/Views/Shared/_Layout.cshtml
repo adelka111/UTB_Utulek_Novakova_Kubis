@@ -30,7 +30,7 @@
                         @if (User.IsInRole(nameof(UserRole.Customer)))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="VirtualAdoption" asp-action="Index">Moje adopce</a>
+                                <a class="nav-link text-dark" asp-area="Customer" asp-controller="VirtualAdoption" asp-action="Index">Moje adopce</a>
                             </li>
                         }
                         @if (User.IsInRole(UserRole.Admin.ToString()) || User.IsInRole(UserRole.Manager.ToString()))
@@ -40,6 +40,7 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Animal" asp-action="Index">Zvířata</a></li>
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Species" asp-action="Index">Druhy</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="VirtualAdoption" asp-action="Index">Adopce</a></li>
                                 </ul>
                             </li>
                         }

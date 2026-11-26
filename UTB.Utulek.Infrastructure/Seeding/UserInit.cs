@@ -7,7 +7,7 @@ internal class UserInit
     public const string AdminId = "cfe1b584-c967-4c7f-81b2-89f8db220194";
 
     // Jen hash vygenerovaný přes PasswordHasher<ApplicationUser>, heslo samotné se do kódu nepíše.
-    private const string AdminPasswordHash = "AQAAAAIAAYagAAAAEPjzRiWsnOQ9PXKLHwVKLCOz37SXhsmU1BIAX+gzYDF+4NEQSei8xVi5Iipv0gChyg==";
+    private const string AdminPasswordHash = "AQAAAAIAAYagAAAAEEHVQAX4005oBG9XSjDx40MGo+Z1xWptGmSdNff3TKaBoNm+sO9ZRYfKF2jz7bkSIg==";
 
     public IList<ApplicationUser> GetUsers()
     {

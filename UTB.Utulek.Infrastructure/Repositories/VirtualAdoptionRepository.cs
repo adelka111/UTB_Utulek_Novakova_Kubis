@@ -21,4 +21,16 @@ public class VirtualAdoptionRepository : Repository<VirtualAdoption, int>, IVirt
             .OrderByDescending(v => v.StartDate)
             .ToList();
     }
+
+    // Všechny adopce se zvířetem, druhem a uživatelem; aktivní nahoře, v rámci stavu nejnovější první.
+    public IList<VirtualAdoption> GetAllWithAnimalAndUser()
+    {
+        return dbSet
+            .Include(v => v.Animal)
+                .ThenInclude(a => a!.Species)
+            .Include(v => v.User)
+            .OrderByDescending(v => v.IsActive)
+            .ThenByDescending(v => v.StartDate)
+            .ToList();
+    }
 }

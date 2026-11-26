@@ -1,6 +1,6 @@
-﻿using UTB.Utulek.Application.Abstraction;
+﻿using UTB.Utulek.Domain.Interfaces;
 
-namespace UTB.Utulek.Application.Implementation;
+namespace UTB.Utulek.Infrastructure.Storage;
 
 public class ImageStorage : IImageStorage
 {

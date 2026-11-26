@@ -50,7 +50,7 @@
                     @if (User.Identity?.IsAuthenticated == true && User.IsInRole(nameof(UserRole.Customer)))
                     {
                         <div class="card-footer bg-transparent border-0 pb-3">
-                            <a asp-controller="VirtualAdoption" asp-action="Create" asp-route-animalId="@animal.Id" class="btn btn-success w-100">Adoptovat</a>
+                            <a asp-area="Customer" asp-controller="VirtualAdoption" asp-action="Create" asp-route-animalId="@animal.Id" class="btn btn-success w-100">Adoptovat</a>
                         </div>
                     }
                 </div>

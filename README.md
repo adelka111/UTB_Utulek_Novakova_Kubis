@@ -7,7 +7,7 @@ Webová aplikace ASP.NET Core MVC (.NET 10) pro útulek. Návštěvníci si proh
 | Projekt | Vrstva | Obsah |
 |---|---|---|
 | `UTB.Utulek.Domain` | Domain | entity, výčty (`Gender`, `UserRole`), validační atribut, rozhraní repozitářů, `IApplicationUser`, `IAuthManager`, `IImageStorage` |
-| `UTB.Utulek.Application` | Application | služby (`IAnimalAppService`, `ISpeciesAppService`, `IVirtualAdoptionAppService`, `IAuthService`, `ICurrentUserService`), ViewModely |
+| `UTB.Utulek.Application` | Application | služby (`IAnimalAppService`, `ISpeciesAppService`, `IAnimalUpdateAppService`, `IVirtualAdoptionAppService`, `IUserAppService`, `IAuthService`, `ICurrentUserService`), ViewModely |
 | `UTB.Utulek.Infrastructure` | Infrastructure | EF Core (`UtulekDbContext`), migrace, seed přes `HasData`, repozitáře, `ImageStorage`, Identity (`ApplicationUser`, `AuthManager`) |
 | `UTB.Utulek.Web` | Presentation | MVC kontrolery a pohledy, Areas Admin, Security a Customer |
 
@@ -39,8 +39,8 @@ Webová aplikace ASP.NET Core MVC (.NET 10) pro útulek. Návštěvníci si proh
 
 | Role | Oprávnění |
 |---|---|
-| Admin | správa zvířat, druhů a adopcí v Area Admin |
-| Manager | správa zvířat, druhů a přehled adopcí |
+| Admin | vše v Area Admin: zvířata, druhy, novinky, adopce a uživatelé (bez změny hash hesla) |
+| Manager | správa zvířat, druhů, novinek a adopcí (bez správy uživatelů) |
 | Customer | prohlížení zvířat, vlastní virtuální adopce (každý nově registrovaný uživatel) |
 
 Přihlašovací údaje výchozího administrátora předá autor vyučujícímu zvlášť.
@@ -49,9 +49,9 @@ Přihlašovací údaje výchozího administrátora předá autor vyučujícímu 
 
 - vícevrstvá architektura, entity, EF Core Code-First, migrace, generický Repository pattern
 - Identity jen v Infrastructure: registrace, přihlášení, role Admin / Manager / Customer, navigační property `VirtualAdoption.User`
-- Area Security (registrace, přihlášení), Area Customer (virtuální adopce zákazníka), Area Admin (zvířata, druhy, přehled a rušení adopcí)
-- veřejná úvodní stránka se zvířaty, upload fotografií, vlastní validační atribut `NotInFuture`
+- Area Security (registrace, přihlášení), Area Customer (virtuální adopce zákazníka), Area Admin (zvířata, druhy, novinky o zvířatech, adopce včetně editace a uživatelé bez změny hash hesla)
+- veřejná úvodní stránka se zvířaty a detail zvířete s novinkami, upload fotografií, vlastní validační atribut `NotInFuture`
 
 ## Plánováno
 
-- novinky o zvířatech (`AnimalUpdate`), správa uživatelů v Adminu
+- logování a unit testy

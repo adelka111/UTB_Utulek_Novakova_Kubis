@@ -8,4 +8,7 @@ public interface IVirtualAdoptionRepository : IRepository<VirtualAdoption, int>
 
     // Všechny adopce i se zvířetem a uživatelem (pro administraci).
     IList<VirtualAdoption> GetAllWithAnimalAndUser();
+
+    // Jedna adopce i se zvířetem a uživatelem (pro editaci v administraci).
+    VirtualAdoption? GetByIdWithAnimalAndUser(int id);
 }

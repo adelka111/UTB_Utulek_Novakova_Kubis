@@ -33,4 +33,12 @@ public class VirtualAdoptionRepository : Repository<VirtualAdoption, int>, IVirt
             .ThenByDescending(v => v.StartDate)
             .ToList();
     }
+
+    public VirtualAdoption? GetByIdWithAnimalAndUser(int id)
+    {
+        return dbSet
+            .Include(v => v.Animal)
+            .Include(v => v.User)
+            .FirstOrDefault(v => v.Id == id);
+    }
 }

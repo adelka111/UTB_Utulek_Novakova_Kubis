@@ -63,6 +63,28 @@ public class VirtualAdoptionAppService : IVirtualAdoptionAppService
         return _adoptionRepository.GetAllWithAnimalAndUser();
     }
 
+    public VirtualAdoption? GetById(int id)
+    {
+        return _adoptionRepository.GetByIdWithAnimalAndUser(id);
+    }
+
+    public bool Edit(VirtualAdoptionEditViewModel model)
+    {
+        VirtualAdoption? existing = _adoptionRepository.GetById(model.Id);
+        if (existing == null)
+        {
+            return false;
+        }
+
+        // AnimalId, UserId a StartDate zůstávají původní, z formuláře se nepřebírají.
+        existing.MonthlyAmount = model.MonthlyAmount;
+        existing.Message = string.IsNullOrWhiteSpace(model.Message) ? null : model.Message.Trim();
+        existing.IsActive = model.IsActive;
+
+        _adoptionRepository.Edit(existing);
+        return true;
+    }
+
     public bool Cancel(int id)
     {
         VirtualAdoption? adoption = _adoptionRepository.GetById(id);

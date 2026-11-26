@@ -53,6 +53,7 @@
                         }
                     </td>
                     <td>
+                        <a asp-area="Admin" asp-controller="VirtualAdoption" asp-action="Edit" asp-route-id="@adoption.Id" class="btn btn-sm btn-primary">Upravit</a>
                         @if (adoption.IsActive)
                         {
                             <form asp-area="Admin" asp-controller="VirtualAdoption" asp-action="Cancel" asp-route-id="@adoption.Id" method="post" class="d-inline"

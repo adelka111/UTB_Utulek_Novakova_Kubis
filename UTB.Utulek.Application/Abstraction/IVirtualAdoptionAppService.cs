@@ -18,4 +18,10 @@ public interface IVirtualAdoptionAppService
 
     // Zrušení adopce administrátorem bez ohledu na vlastníka; false, když neexistuje nebo už je zrušená.
     bool Cancel(int id);
+
+    // Adopce i se zvířetem a uživatelem (pro administraci); null, když neexistuje.
+    VirtualAdoption? GetById(int id);
+
+    // Úprava administrátorem: mění jen MonthlyAmount, Message a IsActive. false, když adopce neexistuje.
+    bool Edit(VirtualAdoptionEditViewModel model);
 }
